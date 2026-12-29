@@ -43,3 +43,15 @@ Pastikan Supabase Authentication > Providers > Email aktif. Untuk pengujian, daf
 - Target tabungan.
 - Grafik arus kas dan komposisi pengeluaran.
 - Export transaksi CSV.
+
+
+## 5. Multi Rekening & Transfer
+1. Buka Supabase Dashboard > SQL Editor.
+2. Jalankan seluruh isi `supabase/multi_account.sql` satu kali.
+3. Jalankan `npm run build` untuk memastikan aplikasi dapat dibangun.
+4. Commit dan push perubahan ke GitHub. Vercel akan melakukan deployment otomatis.
+5. Login ke MyFinance, buka menu **Rekening**, lalu tambahkan rekening bank, e-wallet, atau tunai.
+
+Saldo rekening dihitung dari saldo awal + transaksi pemasukan - transaksi pengeluaran + transfer masuk - transfer keluar. Transaksi lama tetap dipertahankan; untuk memasukkannya ke saldo rekening, edit transaksi lama dan pilih rekening yang sesuai. Transfer internal tidak masuk ke total pemasukan/pengeluaran dashboard.
+
+Catatan: rekening yang sudah memiliki transaksi atau riwayat transfer tidak dapat dihapus dari UI agar histori tidak rusak.
